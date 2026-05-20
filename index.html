@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezo Haïti - Gras ak platfòm sa ou pwal kòmanse bati rèv ou</title>
+    <!-- FontAwesome pou Icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0052cc;
+            --dark: #0b0f19;
+            --card-bg: #161f30;
+            --text: #ffffff;
+            --text-muted: #8a99ad;
+            --accent: #00ffcc;
+            --gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR NAV */
+        nav {
+            width: 260px;
+            background-color: #0d1321;
+            border-right: 1px solid #1e293b;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .logo-area {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .logo-area h1 {
+            color: var(--primary);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .logo-area span {
+            color: var(--accent);
+        }
+
+        .slogan {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin-top: 20px;
+            flex-grow: 1;
+        }
+
+        .nav-links li {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s;
+            color: var(--text-muted);
+        }
+
+        .nav-links li:hover, .nav-links li.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .nav-links li i {
+            font-size: 18px;
+        }
+
+        .user-summary {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #22314d;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+        }
+
+        .vip-badge {
+            background: linear-gradient(45deg, var(--gold), #ffa500);
+            color: black;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: linear-gradient(135deg, #0b0f19 0%, #111827 100%);
+        }
+
+        header {
+            height: 70px;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            background-color: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .search-bar {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 300px;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: white;
+            outline: none;
+            width: 100%;
+        }
+
+        .stats-top {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: #1e293b;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-box i.fa-coins { color: var(--gold); }
+        .stat-box i.fa-wallet { color: #10b981; }
+
+        /* PAGES STYLING */
+        .page {
+            padding: 30px;
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #22314d;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* REELS / POSTS */
+        .create-post {
+            display: flex;
+            gap: 15px;
+        }
+
+        .create-post textarea {
+            flex-grow: 1;
+            background: #0d1321;
+            border: 1px solid #22314d;
+            border-radius: 10px;
+            padding: 10px;
+            color: white;
+            resize: none;
+            height: 60px;
+            outline: none;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn:hover { background: #0041a3; }
+        .btn-accent { background: var(--accent); color: #0b0f19; }
+        .btn-accent:hover { background: #00d6ad; }
+
+        .post-feed {
+            margin-top: 20px;
+        }
+
+        .post {
+            background: #111827;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #1e293b;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .post-header img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+        }
+
+        .post-video-sim {
+            background: linear-gradient(45deg, #0052cc, #000);
+            height: 300px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            color: var(--text-muted);
+        }
+
+        .post-actions span {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .post-actions span:hover { color: white; }
+
+        /* LIVE STREAM */
+        .live-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            height: 500px;
+        }
+
+        .live-screen {
+            background: #000;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid red;
+        }
+
+        .live-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: red;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+
+        .live-chat {
+            background: #0d1321;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 15px;
+            border: 1px solid #22314d;
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .chat-msg {
+            margin-bottom: 8px;
+        }
+        .chat-msg .name { color: var(--accent); font-weight: bold; }
+
+        .gift-panel {
+            display: flex;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #22314d;
+        }
+
+        .gift-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: white;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            font-size: 12px;
+        }
+        .gift-btn:hover { background: var(--primary); }
+
+        /* MARKETPLACE */
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: #111827;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #22314d;
+        }
+
+        .product-img {
+            background: #1e293b;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-price {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 18px;
+            margin: 5px 0;
+        }
+
+        /* WALLET & RETRAIT */
+        .wallet-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d1321 100%);
+            padding: 30px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .methods {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .method-card {
+            background: #111827;
+            border: 1px solid #22314d;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .method-card.selected, .method-card:hover {
+            border-color: var(--accent);
+            background: #162238;
+        }
+
+        /* MINI JEUX */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .game-card {
+            background: linear-gradient(45deg, #161f30, #0d1321);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #22314d;
+        }
+
+        /* AI ASSISTANT */
+        .ai-chat {
+            background: #0d1321;
+            border-radius: 12px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            border: 1px solid #22314d;
+        }
+
+        /* NOTIFICATIONS */
+        .notif-item {
+            padding: 15px;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SIDEBAR NAV (NAVIGATION) -->
+    <nav>
+        <div>
+            <div class="logo-area">
+                <h1>Rezo <span>Haïti</span></h1>
+                <div class="slogan">Bati rèv ou, jwenn opòtinite!</div>
+            </div>
+            <ul class="nav-links">
+                <li class="active" onclick="switchPage('accueil')"><i class="fa-solid fa-house"></i> Accueil</li>
+                <li onclick="switchPage('live')"><i class="fa-solid fa-video"></i> Live Stream</li>
+                <li onclick="switchPage('wallet')"><i class="fa-solid fa-wallet"></i> Wallet / Lajan</li>
+                <li onclick="switchPage('marketplace')"><i class="fa-solid fa-shop"></i> Marketplace</li>
+                <li onclick="switchPage('games')"><i class="fa-solid fa-gamepad"></i> Mini Jeux</li>
+                <li onclick="switchPage('ai-assistant')"><i class="fa-solid fa-robot"></i> AI Assistant <span class="vip-badge">VIP</span></li>
+                <li onclick="switchPage('notifications')"><i class="fa-solid fa-bell"></i> Notifications</li>
+                <li onclick="switchPage('profil')"><i class="fa-solid fa-user"></i> Profil / Anviwònman</li>
+            </ul>
+        </div>
+
+        <!-- USER SUMMARY -->
+        <div class="user-summary">
+            <div class="user-info">
+                <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Kenson" alt="Avatar">
+                <div>
+                    <div><strong>Kenson_HT</strong></div>
+                    <span class="vip-badge" id="vipStatus">Standard</span>
+                </div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-muted);">ID Referral: <strong style="color: var(--accent);">RH-8839</strong></div>
+        </div>
+    </nav>
+
+    <!-- MAIN DISPLAY CONTENT -->
+    <main>
+        <!-- TOP HEADER -->
+        <header>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Chache moun, pwodwi, videyo...">
+            </div>
+            <div class="stats-top">
+                <div class="stat-box"><i class="fa-solid fa-coins"></i> <span id="topCoins">120</span> Coins</div>
+                <div class="stat-box"><i class="fa-solid fa-wallet"></i> <span id="topBalance">1500.00</span> HTG</div>
+            </div>
+        </header>
+
+        <!-- ================= PAGE 1: ACCUEIL ================= -->
+        <div id="accueil" class="page active">
+            <div class="grid-2">
+                <div>
+                    <!-- KREYE YON POST -->
+                    <div class="card">
+                        <div class="create-post">
+                            <textarea id="postText" placeholder="Kisa k ap pase nan tèt ou? Mete yon videyo, foto oubyen tèks..."></textarea>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px; align-items: center;">
+                            <span style="color: var(--text-muted); cursor: pointer;"><i class="fa-solid fa-image" style="color: var(--accent);"></i> Foto/Videyo</span>
+                            <button class="btn" onclick="createPost()">Poste kontni</button>
+                        </div>
+                    </div>
+
+                    <!-- FEED -->
+                    <h2>Fil d'Actualité</h2>
+                    <div class="post-feed" id="newsFeed">
+                        <!-- Post 1 -->
+                        <div class="post">
+                            <div class="post-header">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John">
+                                <div><strong>Jean-Pierre Pro</strong> <small style="color: var(--text-muted);">• Sa gen 5 min</small></div>
+                            </div>
+                            <p>Gade nouvo kout rèl TikTok mwen fè pou m pale de bèl opòtinite ki gen sou Rezo Haïti! 🇭🇹🔥</p>
+                            <div class="post-video-sim"><i class="fa-solid fa-play" style="color: white; opacity: 0.8;"></i></div>
+                            <div class="post-actions">
+                                <span onclick="likePost(this)"><i class="fa-solid fa-heart"></i> <span>45</span></span>
+                                <span><i class="fa-solid fa-comment"></i> 12</span>
+                                <span><i class="fa-solid fa-share"></i> Pataje</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE PANEL: ADS & SYSTEM INFO -->
+                <div>
+                    <div class="card" style="border-left: 4px solid var(--accent);">
+                        <h3><i class="fa-solid fa-bullhorn" style="color: var(--accent);"></i> Reklam Peye</h3>
+                        <p style="font-size: 14px; margin-top: 10px; color: var(--text-muted);">Achte telefòn ak laptop pi bon mache sou mache a. Livrezon Pòtoprens gratis!</p>
+                        <small style="color: var(--primary); display:block; margin-top:5px; cursor:pointer;">Gade pou w touche 5 Coins</small>
+                    </div>
+                    <div class="card">
+                        <h3>Pwofite Envite Zanmi</h3>
+                        <p style="font-size: 13px; color: var(--text-muted); margin: 10px 0;">Pataje lyen ou an epi touche 50 HTG pou chak moun ki enskri!</p>
+                        <input type="text" readonly value="https://rezohaiti.com/register?ref=RH-8839" style="width:100%; background:#0d1321; border:1px solid #22314d; color:var(--accent); padding:5px; border-radius:5px; margin-bottom:10px;">
+                        <button class="btn btn-accent" style="width: 100%;" onclick="alert('Lyen an kopye!')">Kopye Lyen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2: LIVE STREAM & FACE À FACE ================= -->
+        <div id="live" class="page">
+            <div class="card-title">
+                <h2><i class="fa-solid fa-circle" style="color: red; font-size:14px;"></i> Live Stream & Face à Face</h2>
+                <button class="btn" onclick="startLiveSim()">Kòmanse Pwòp Live ou</button>
+            </div>
+            <div class="live-container">
+                <div class="live-screen" id="liveScreen">
+                    <span class="live-badge">LIVE</span>
+                    <div style="text-align: center;">
+                        <i class="fa-solid fa-user-astronaut" style="font-size: 60px; color: var(--accent);"></i>
+                        <h3 style="margin-top: 10px;" id="liveHostName">Ti_Joe_Haitian ap fè gwo deba</h3>
+                        <p style="color: var(--text-muted); font-size: 14px;"><i class="fa-solid fa-eye"></i> 1.2K ap gade</p>
+                    </div>
+                </div>
+                <div class="live-chat">
+                    <h3>Live Chat & Gifts</h3>
+                    <div class="chat-messages" id="liveChatMsgs">
+                        <div class="chat-msg"><span class="name">Mari_77:</span> Enpòtan anpil wi baz!</div>
+                        <div class="chat-msg"><span class="name">Sonson_Design:</span> Voye roz pou li mesye!</div>
+                    </div>
+                    <div>
+                        <div class="gift-panel">
+                            <button class="gift-btn" onclick="sendGift('🌹 Rose', 5)">🌹 Rose (5c)</button>
+                            <button class="gift-btn" onclick="sendGift('💎 Diamond', 20)">💎 Diam (20c)</button>
+                            <button class="gift-btn" onclick="sendGift('👑 Crown', 50)">👑 Crown (50c)</button>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <button class="btn btn-accent" style="width: 100%;" onclick="switchFaceToFace()">Mete De Moun (Face à Face)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 3: WALLET & RETRAIT ================= -->
+        <div id="wallet" class="page">
+            <h2>Kòf Refij Ou (Sistèm Lajan)</h2>
+            <div class="wallet-banner">
+                <div>
+                    <p style="color: rgba(255,255,255,0.7);">Balans Total ou genyen</p>
+                    <h1 style="font-size: 36px; color: white;" id="walletBalance">1,500.00 HTG</h1>
+                    <p style="color: var(--accent); margin-top: 5px;"><i class="fa-solid fa-coins"></i> <span id="walletCoins">120</span> Coins disponib</p>
+                </div>
+                <button class="btn btn-accent" onclick="convertCoins()">Konvèti Coins an HTG</button>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Retire Lajan ou rapid</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">Chwazi metòd retrè pa w la (Minimum: 500 HTG / 5 USD)</p>
+                    
+                    <div class="methods">
+                        <div class="method-card selected" onclick="selectMethod(this, 'MonCash')">
+                            <strong>MonCash</strong>
+                        </div>
+                        <div class="method-card" onclick="selectMethod(this, 'NatCash')">
+                            <strong>NatCash</strong>
+                        </div>
+                        <div class="method-card" onclick="selectMethod(this, 'PayPal')">
+                            <strong>PayPal</strong>
+                        </div>
+                        <div class="method-card" onclick="selectMethod(this, 'Crypto (USDT)')">
+                            <strong>Crypto</strong>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <label style="display:block; margin-bottom:5px;">Kantite w ap retire (HTG)</label>
+                        <input type="number" id="withdrawAmount" value="500" style="width:100%; padding:10px; background:#0d1321; border:1px solid #22314d; color:white; border-radius:8px; outline:none; margin-bottom:15px;">
+                        
+                        <label style="display:block; margin-bottom:5px;">Nimewo Telefòn oswa Adrès Kont</label>
+                        <input type="text" placeholder="+509xxxxxxx oubyen imel" style="width:100%; padding:10px; background:#0d1321; border:1px solid #22314d; color:white; border-radius:8px; outline:none; margin-bottom:15px;">
+                        
+                        <button class="btn" style="width: 100%;" onclick="processWithdraw()">Mande Retrè Kounye a</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card">
+                        <h3>Ki jan ou fè kòb?</h3>
+                        <ul style="list-style: none; font-size: 14px; color: var(--text-muted);">
+                            <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color:green;"></i> Poste videyo viral (+20 Coins pa 1k views)</li>
+                            <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color:green;"></i> Envite moun ak lyen w (+50 HTG)</li>
+                            <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color:green;"></i> Fè Live ak resevwa kado</li>
+                            <li style="margin-bottom: 10px;"><i class="fa-solid fa-check" style="color:green;"></i> Vann pwodwi nan Marketplace</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 4: MARKETPLACE ================= -->
+        <div id="marketplace" class="page">
+            <div class="card-title">
+                <h2>Marketplace Ayisyen</h2>
+                <button class="btn btn-accent" onclick="openAddProduct()">Vann yon pwodwi</button>
+            </div>
+
+            <div class="market-grid" id="marketGrid">
+                <!-- Pwodwi 1 -->
+                <div class="product-card">
+                    <div class="product-img"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <div class="product-info">
+                        <h4>iPhone 13 Pro Max</h4>
+                        <p style="font-size: 12px; color:var(--text-muted);">Livrezon disponib</p>
+                        <div class="product-price">45,000 HTG</div>
+                        <button class="btn" style="width:100%; padding:5px;" onclick="alert('Kontakte machann nan sou WhatsApp: +50931223344')">Chat ak Machann</button>
+                    </div>
+                </div>
+                <!-- Pwodwi 2 -->
+                <div class="product-card">
+                    <div class="product-img"><i class="fa-solid fa-palette"></i></div>
+                    <div class="product-info">
+                        <h4>Kreyasyon Logo Pwofesyonèl</h4>
+                        <p style="font-size: 12px; color:var(--text-muted);">Sèvis Digital</p>
+                        <div class="product-price">2,500 HTG</div>
+                        <button class="btn" style="width:100%; padding:5px;" onclick="alert('Kontakte machann nan sou WhatsApp')">Chat ak Machann</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 5: MINI JEUX ================= -->
+        <div id="games" class="page">
+            <h2>Mini Jeux pou Genyen Coins</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Jwe jwèt rapid sa yo pou w ka ogmante balans ou.</p>
+            
+            <div class="games-grid">
+                <div class="game-card">
+                    <i class="fa-solid fa-circle-dot" style="font-size: 40px; color: var(--accent); margin-bottom: 10px;"></i>
+                    <h3>Spin Wheel (Woulèt Chans)</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 10px 0;">Mete 5 coins, vire woulèt la pou w genyen jiska 100 coins!</p>
+                    <button class="btn" onclick="playSpinWheel()">Vire Woulèt la</button>
+                </div>
+                <div class="game-card">
+                    <i class="fa-solid fa-brain" style="font-size: 40px; color: #ff5e62; margin-bottom: 10px;"></i>
+                    <h3>Devinette Kiltirèl</h3>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 10px 0;">Reponn keksyon sou Ayiti pou w jwenn kado.</p>
+                    <button class="btn" onclick="playQuiz()">Jwe Kounye a</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 6: AI ASSISTANT (VIP) ================= -->
+        <div id="ai-assistant" class="page">
+            <h2>AI Assistant Rezo Haïti <span class="vip-badge">VIP</span></h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">Asistan entèlijan sa a ap ede w ekri bèl bio, tèks pou piblisite, oswa tèks lanmou/motivasyon pou w ka fè plis lajan.</p>
+            
+            <div class="ai-chat">
+                <div id="aiBoxMessages" style="overflow-y:auto; flex-grow:1; font-size:14px; margin-bottom:15px;">
+                    <div style="color: var(--accent); margin-bottom:10px;">🤖 <strong>AI:</strong> Bonjou! Mwen se AI pa w la. Di m kisa w vle m ekri pou ou jodi a? (Egzanp: "Ekri yon tèks motivasyon pou TikTok")</div>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="aiInput" placeholder="Mande AI a nenpòt bagay..." style="flex-grow:1; padding:10px; background:#111827; border:1px solid #22314d; color:white; border-radius:8px; outline:none;">
+                    <button class="btn btn-accent" onclick="askAI()">Mande</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 7: NOTIFICATIONS ================= -->
+        <div id="notifications" class="page">
+            <h2>Notifikasyon ou yo</h2>
+            <div class="card" style="padding: 0;">
+                <div class="notif-item">
+                    <i class="fa-solid fa-heart" style="color: red;"></i>
+                    <div>Monic_Love renmen pòs ou a. <small style="color:var(--text-muted); display:block;">Sa gen 2 min</small></div>
+                </div>
+                <div class="notif-item">
+                    <i class="fa-solid fa-money-bill-wave" style="color: green;"></i>
+                    <div>Ou resevwa yon komisyon 50 HTG paske <strong>Jean99</strong> te itilize lyen w lan. <small style="color:var(--text-muted); display:block;">Sa gen 1 èdtan</small></div>
+                </div>
+                <div class="notif-item">
+                    <i class="fa-solid fa-bolt" style="color: var(--gold);"></i>
+                    <div>Administratè a apwouve dènye retrè MonCash ou a! <small style="color:var(--text-muted); display:block;">Sa gen 5 èdtan</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 8: PROFIL / PARAMÈTRES ================= -->
+        <div id="profil" class="page">
+            <h2>Profil & Paramèt Kont ou</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Modifye Enfòmasyon yo</h3>
+                    <div style="margin-top: 15px;">
+                        <label style="display:block; margin-bottom:5px;">Username</label>
+                        <input type="text" value="Kenson_HT" style="width:100%; padding:10px; background:#0d1321; border:1px solid #22314d; color:white; border-radius:8px; margin-bottom:15px;">
+                        
+                        <label style="display:block; margin-bottom:5px;">Email (Gmail)</label>
+                        <input type="email" value="kenson@gmail.com" style="width:100%; padding:10px; background:#0d1321; border:1px solid #22314d; color:white; border-radius:8px; margin-bottom:15px;">
+
+                        <button class="btn" onclick="alert('Profil ou sove avèk siksè!')">Sove Chanjman yo</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Kominote VIP Rezo Haïti</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">Pran abònman VIP pou w gen badge espesyal, plis vizibilite sou videyo w yo, ak aksè illimité ak AI Assistant la.</p>
+                    <button class="btn btn-accent" style="width: 100%;" onclick="activateVIP()">Achte VIP (500 Coins / mwa)</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ================= JAVASCRIPT PROGRAMMATION ================= -->
+    <script>
+        // Data Global simulated
+        let coins = 120;
+        let balance = 1500.00;
+        let isVIP = false;
+        let selectedMethod = 'MonCash';
+
+        // Sistèm Chanje Paj
+        function switchPage(pageId) {
+            // Retire "active" nan tout paj
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Retire "active" nan lyen sidebar yo
+            document.querySelectorAll('.nav-links li').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Aktive paj yo mande a
+            document.getElementById(pageId).classList.add('active');
+            
+            // Jwenn eleman nan meni an pou mete l active tou
+            event.currentTarget.classList.add('active');
+        }
+
+        // Mizajou Afichaj Lajan yo
+        function updateDisplay() {
+            document.getElementById('topCoins').innerText = coins;
+            document.getElementById('topBalance').innerText = balance.toFixed(2);
+            document.getElementById('walletCoins').innerText = coins;
+            document.getElementById('walletBalance').innerText = balance.toFixed(2) + " HTG";
+        }
+
+        // Kreye yon Pòs / Reel (Simulation)
+        function createPost() {
+            let txt = document.getElementById('postText').value;
+            if(txt.trim() === "") {
+                alert("Tanpri ekri yon bagay anvan ou poste l!");
+                return;
+            }
+            
+            let feed = document.getElementById('newsFeed');
+            let newPost = document.createElement('div');
+            newPost.className = 'post';
+            newPost.innerHTML = `
+                <div class="post-header">
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Kenson">
+                    <div><strong>Kenson_HT</strong> <small style="color: var(--text-muted);">• Kounye a menm</small></div>
+                </div>
+                <p>${txt}</p>
+                <div class="post-actions">
+                    <span onclick="likePost(this)"><i class="fa-solid fa-heart"></i> <span>0</span></span>
+                    <span><i class="fa-solid fa-comment"></i> 0</span>
+                    <span><i class="fa-solid fa-share"></i> Pataje</span>
+                </div>
+            `;
+            feed.prepend(newPost);
+            document.getElementById('postText').value = "";
+            
+            // Ganyen coins pou kreyasyon kontni
+            coins += 5;
+            updateDisplay();
+            alert("Kontni ou an pibliye! Ou touche 5 Coins pou aktivite sa.");
+        }
+
+        // Like yon Pòs
+        function likePost(element) {
+            let countSpan = element.querySelector('span');
+            let currentLikes = parseInt(countSpan.innerText);
+            countSpan.innerText = currentLikes + 1;
+            element.style.color = "red";
+        }
+
+        // Simulation voye kado nan Live
+        function sendGift(giftName, cost) {
+            if(coins < cost) {
+                alert("Ou pa gen ase Coins pou voye kado sa a!");
+                return;
+            }
+            coins -= cost;
+            updateDisplay();
+
+            let chat = document.getElementById('liveChatMsgs');
+            let msg = document.createElement('div');
+            msg.className = 'chat-msg';
+            msg.innerHTML = `<span class="name" style="color:var(--gold);">Kenson_HT:</span> te voye yon kado ${giftName} 🔥`;
+            chat.appendChild(msg);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        // Face à Face room switch
+        function switchFaceToFace() {
+            let screen = document.getElementById('liveScreen');
+            screen.innerHTML = `
+                <span class="live-badge">LIVE - MATCH 🔥</span>
+                <div style="display:flex; width:100%; height:100%;">
+                    <div style="flex:1; border-right:1px solid red; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#1e1b4b;">
+                        <i class="fa-solid fa-user" style="font-size:40px; color:var(--accent);"></i>
+                        <p>Ti_Joe_Haitian</p>
+                        <p style="color:var(--gold);">Vòt: 250</p>
+                    </div>
+                    <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; background:#311042;">
+                        <i class="fa-solid fa-user" style="font-size:40px; color:#ff5e62;"></i>
+                        <p>Bel_Kreol_Ayi</p>
+                        <p style="color:var(--gold);">Vòt: 410</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Chwazi Metòd Retrè lajan
+        function selectMethod(el, method) {
+            document.querySelectorAll('.method-card').forEach(card => card.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedMethod = method;
+        }
+
+        // Pwosesis Retrè
+        function processWithdraw() {
+            let amount = parseFloat(document.getElementById('withdrawAmount').value);
+            if(amount < 500) {
+                alert("Minimum pou w retire se 500 HTG!");
+                return;
+            }
+            if(amount > balance) {
+                alert("Balans ou pa ase pou kantite kòb sa a!");
+                return;
+            }
+
+            balance -= amount;
+            updateDisplay();
+            alert(`Demann retrè ${amount} HTG pa ${selectedMethod} anrejistre. Admin lan ap voye l sou nimewo w nan mwens pase 24 trè.`);
+        }
+
+        // Konvèti Coins an HTG
+        function convertCoins() {
+            if(coins < 50) {
+                alert("Ou bezwen omwen 50 coins pou w fè konvèsyon!");
+                return;
+            }
+            let htgGained = coins * 2; // 1 Coin = 2 HTG
+            balance += htgGained;
+            alert(`Ou konvèti ${coins} Coins epi ou resevwa ${htgGained} HTG sou balans ou!`);
+            coins = 0;
+            updateDisplay();
+        }
+
+        // Jwe jwèt Spin Wheel
+        function playSpinWheel() {
+            if(coins < 5) {
+                alert("Ou bezwen 5 Coins pou w vire woulèt la!");
+                return;
+            }
+            coins -= 5;
+            let winAmount = Math.floor(Math.random() * 25); // jwenn ant 0 ak 25 coins
+            coins += winAmount;
+            updateDisplay();
+            alert(`Woulèt la vire... Ou genyen ${winAmount} Coins!`);
+        }
+
+        // Jwe jwèt Quiz devinette
+        function playQuiz() {
+            let repons = prompt("Devinette: Ki koulè drapo Ayiti a? (Ekri: Ble ak Wouj)");
+            if(repons && repons.toLowerCase().includes("ble") && repons.toLowerCase().includes("wouj")) {
+                coins += 15;
+                updateDisplay();
+                alert("Bravo! Ou jwenn bon repons lan, ou genyen 15 Coins!");
+            } else {
+                alert("Woy! Ou pa jwenn li. Eseye ankò pita.");
+            }
+        }
+
+        // Manden AI Assistant kontni (VIP simulation)
+        function askAI() {
+            if(!isVIP) {
+                alert("Sèvis sa a se pou manm VIP sèlman! Tanpri al nan Profil pou w aktive VIP.");
+                return;
+            }
+            let input = document.getElementById('aiInput').value;
+            if(input.trim() === "") return;
+
+            let box = document.getElementById('aiBoxMessages');
+            box.innerHTML += `<div style="margin-top:10px; color:white;">👤 <strong>Ou:</strong> ${input}</div>`;
+            
+            // Simulation repons entèlijan AI a
+            setTimeout(() => {
+                let aiResponse = "Mwen analize demand ou an pou Rezo Haïti. Men yon bèl pwopozisyon: 'Pa janm kite pèsonn diw ou pye kout, gras ak Rezo Haïti chimen siksè w louvri nèt! 🇭🇹🚀 #Haiti #Siksè'.";
+                box.innerHTML += `<div style="margin-top:10px; color:var(--accent);">🤖 <strong>AI:</strong> ${aiResponse}</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 1000);
+
+            document.getElementById('aiInput').value = "";
+        }
+
+        // Aktive VIP
+        function activateVIP() {
+            if(coins < 500) {
+                alert("Ou pa gen ase coins (500 coins nesesè) pou w vin VIP!");
+                return;
+            }
+            coins -= 500;
+            isVIP = true;
+            document.getElementById('vipStatus').innerText = "VIP MEMBER";
+            document.getElementById('vipStatus').style.background = "linear-gradient(45deg, #00ffcc, #0052cc)";
+            updateDisplay();
+            alert("Felisitasyon! Ou se yon manm VIP sou Rezo Haïti kounye a. Ou gen aksè ak AI Assistant la!");
+        }
+    </script>
+</body>
+  </html>
